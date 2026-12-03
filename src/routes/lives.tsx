@@ -12,7 +12,11 @@ import type { Difficulty, LivesSessionData } from "@/types";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/lives")({
-  head: () => pageHead("/lives", "Lives Mode – Geodle", "Choose a difficulty and start with 3, 5, or 10 lives. Guess each country from its silhouette in three tries or lose a life."),
+  head: () => pageHead(
+    "/lives",
+    "Play Geodle with lives",
+    "Choose your difficulty and start with 3, 5, or 10 lives. You get three guesses per country. If you miss all three, you lose a life.",
+  ),
   component: LivesPage,
 });
 
@@ -56,7 +60,7 @@ function LivesPage() {
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-8">
         <div className="sketch-border bg-paper border border-border p-8 max-w-sm w-full space-y-6 text-center -rotate-[0.3deg]">
           <h1 className="text-2xl font-serif font-bold text-ink text-balance">
-            Lives Mode
+            Lives mode
           </h1>
 
           <fieldset className="space-y-2">
@@ -169,7 +173,7 @@ function LivesGame({
           <div className="text-center space-y-3">
             <p className="text-ink-muted text-pretty">
               {game.currentGuesses.some((g) => g.correct)
-                ? "Correct!"
+                ? "Correct"
                 : <>The answer was <strong className="text-ink">{game.answerName}</strong></>}
             </p>
             <button
@@ -185,13 +189,13 @@ function LivesGame({
         {game.status === "gameover" && (
           <div className="sketch-border bg-paper border border-border p-8 max-w-md w-full space-y-4 text-center -rotate-[0.3deg]">
             <h2 className="text-2xl font-bold text-ink text-balance">
-              Game Over
+              Game over
             </h2>
             <p className="text-ink-muted text-pretty">
               {game.answerName && !game.currentGuesses.some((g) => g.correct) && (
                 <>The answer was <strong className="text-ink">{game.answerName}</strong>. </>
               )}
-              Final score: <strong className="text-ink">{game.score}</strong> countries
+              You guessed <strong className="text-ink">{game.score}</strong> {game.score === 1 ? "country" : "countries"} correctly.
             </p>
             <button
               onClick={onBack}

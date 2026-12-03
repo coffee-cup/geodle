@@ -12,7 +12,11 @@ import { useGameState } from "@/hooks/useGameState";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("/", "Geodle – Daily Country Silhouette Game", "Guess the country from its outline in six tries. Each wrong guess gives you a distance and a direction to help you solve the daily geography puzzle."),
+  head: () => pageHead(
+    "/",
+    "Geodle, the daily country silhouette game",
+    "Guess the country from its outline in six tries. After each wrong guess, the distance and arrow tell you how far to look and in which direction.",
+  ),
   loader: () => getDailySilhouette(),
   component: GamePage,
 });
@@ -48,7 +52,7 @@ function GamePage() {
           <GuessInput
             onSubmit={handleGuess}
             disabled={gameOver}
-            disabledPlaceholder={game.status === "won" ? "Correct!" : "Game over"}
+            disabledPlaceholder={game.status === "won" ? "Correct" : "Game over"}
           />
           <GuessList guesses={game.guesses} maxGuesses={6} />
           {gameOver && !modalOpen && (

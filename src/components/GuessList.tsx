@@ -24,7 +24,7 @@ export function GuessList({ guesses, maxGuesses }: GuessListProps) {
           </span>
           <div className="flex items-center gap-3 text-sm">
             {guess.correct ? (
-              <span className="text-correct font-semibold">Correct!</span>
+              <span className="text-correct font-semibold">Correct</span>
             ) : (
               <>
                 <span className="text-ink-muted font-mono tabular-nums">

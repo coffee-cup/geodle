@@ -4,7 +4,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 
 export const Route = createFileRoute("/help")({
-  head: () => pageHead("/help", "How to Play Geodle – Rules and Hints", "Learn how to read distance and direction hints, what the colored squares mean, when the daily puzzle resets, and how Lives Mode works."),
+  head: () => pageHead(
+    "/help",
+    "How to play Geodle",
+    "You get six guesses in the daily puzzle and three per country in Lives mode. See how to read the distance, the arrow, and the squares in your result.",
+  ),
   component: HelpPage,
 });
 
@@ -19,19 +23,18 @@ function HelpPage() {
               How to play Geodle
             </h1>
             <p className="mt-2 text-ink-muted leading-relaxed text-pretty">
-              Geodle is a daily geography game. Look at the country’s outline,
-              type a country name, and select your guess. You have six tries.
-              Everyone gets the same <Link to="/" className="underline underline-offset-2">daily puzzle</Link>,
-              which changes at {RESET_HOUR_UTC}:00 UTC.
+              You have six guesses to name the country by its outline. Type a name
+              and select a country from the list. Everyone gets the same new{" "}
+              <Link to="/" className="underline underline-offset-2">daily puzzle</Link> at {RESET_HOUR_UTC}:00 UTC.
             </p>
           </div>
 
           <div className="space-y-2">
             <h2 className="text-lg font-semibold text-ink">What do the distance and arrow mean?</h2>
             <p className="text-ink-muted text-pretty">
-              The distance is measured between the centers of your guess and the
-              mystery country. The arrow points from your guess toward the answer.
-              Here’s an example with Morocco:
+              The distance tells you how far apart the centers of the two countries are.
+              The arrow points from your guess toward the answer. In this example,
+              the answer is Morocco.
             </p>
             <div className="space-y-1 text-sm">
               <div className="sketch-border flex items-center justify-between px-4 py-3 border border-border bg-surface/60">
@@ -52,11 +55,11 @@ function HelpPage() {
                 </span>
               </div>
               <p className="text-ink-muted text-pretty px-1 py-1">
-                Getting warmer, the answer is 1,247 km south of Spain.
+                Spain is closer. The answer is 1,247 km to the south.
               </p>
               <div className="sketch-border flex items-center justify-between px-4 py-3 border border-correct/30 bg-correct-light">
                 <span className="text-ink font-medium">Morocco</span>
-                <span className="text-correct font-semibold">Correct!</span>
+                <span className="text-correct font-semibold">Correct</span>
               </div>
             </div>
           </div>
@@ -64,23 +67,23 @@ function HelpPage() {
           <div className="space-y-2">
             <h2 className="text-lg font-semibold text-ink">What do the colored squares mean?</h2>
             <p className="text-ink-muted text-pretty">
-              When you share your result, each square represents one guess,
-              in the order you made it.
+              Each square shows how close one guess was. Read them from left to right,
+              starting with your first guess.
             </p>
             <div className="space-y-1 text-sm text-ink-muted">
               <p><span className="inline-block w-6">🟩</span> Correct</p>
               <p><span className="inline-block w-6">🟨</span> 1,000 km or less</p>
-              <p><span className="inline-block w-6">🟧</span> 1,001–3,000 km</p>
+              <p><span className="inline-block w-6">🟧</span> 1,001 to 3,000 km</p>
               <p><span className="inline-block w-6">🟥</span> Over 3,000 km</p>
             </div>
           </div>
           <div className="space-y-2">
-            <h2 className="text-lg font-semibold text-ink">How does Lives Mode work?</h2>
+            <h2 className="text-lg font-semibold text-ink">How does Lives mode work?</h2>
             <p className="text-ink-muted text-pretty">
-              In <Link to="/lives" className="underline underline-offset-2">Lives Mode</Link>,
-              choose a difficulty and start with 3, 5, or 10 lives. Identify a
-              country in three guesses to score a point. Miss all three and you
-              lose one life. Keep playing until you run out of lives.
+              In <Link to="/lives" className="underline underline-offset-2">Lives mode</Link>,
+              you choose the difficulty and start with 3, 5, or 10 lives.
+              You have three guesses per country. A correct guess earns one point.
+              Three wrong guesses cost one life. The game ends when you lose your last life.
             </p>
           </div>
         </div>

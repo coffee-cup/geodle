@@ -44,7 +44,7 @@ export function ShareGrid({ guesses, puzzleNumber, won }: ShareGridProps) {
         className="sketch-border px-6 py-2.5 bg-accent text-white font-semibold
           hover:bg-accent-hover active:bg-accent-hover/90 transition-colors"
       >
-        {copied ? "Copied!" : "Copy to clipboard"}
+        {copied ? "Result copied" : "Copy result"}
       </button>
     </div>
   );

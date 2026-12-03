@@ -1,49 +1,39 @@
 # Geodle
 
-Daily country silhouette guessing game (Wordle-style).
+Players guess a country from its outline in a daily puzzle.
 
 ## Stack
 
-- TanStack Start (latest RC, v1.159+)
-- Vite 7, React 19, Tailwind CSS v4
-- seedrandom, fuzzysort
+Geodle uses TanStack Start v1.159 or later, Vite 7, React 19, Tailwind CSS v4, seedrandom, and fuzzysort.
 
-## Key Architecture Decisions
+## Architecture
 
-- Answer derived deterministically via `seedrandom(SALT + puzzleNumber)` — never stored
-- Server fns: `createServerFn` with `.inputValidator()` (not `.validator()`)
-- Root route uses `shellComponent` (not `component`) for HTML wrapper
-- Entry: `src/router.tsx` exports `getRouter()`
-- Route tree auto-generated at `src/routeTree.gen.ts`
-- Server env vars: `process.env` in server fns (not `import.meta.env` — Vite only exposes `VITE_` prefixed vars)
-- Data pipeline: `mise run data` runs both prepare-countries (meta JSON) and download-silhouettes (Borderly SVGs)
-- Silhouettes are high-res SVGs from Borderly, checked into `src/data/silhouettes/`, loaded via Vite `?raw` glob
-- Country difficulty is tag-based (explicit sets), not area-computed
+* Derive the daily answer with `seedrandom(SALT + puzzleNumber)`. Never store it.
+* Use `.inputValidator()` with `createServerFn`. Do not use `.validator()`.
+* Use `shellComponent` for the root HTML wrapper. Do not use `component` for it.
+* Export `getRouter()` from `src/router.tsx`. The router generates `src/routeTree.gen.ts`.
+* Read server variables from `process.env` in server functions. Vite exposes only variables with the `VITE_` prefix through `import.meta.env`.
+* Run `mise run data` to prepare country metadata and download the Borderly silhouettes. Vite loads the SVGs with a `?raw` glob.
+* Assign difficulty with explicit country sets. Do not calculate it from area.
 
-## Styling
+## Style and copy
 
-- Tailwind CSS v4 via `@tailwindcss/vite` plugin
-- Cartographic/editorial aesthetic: paper bg (#f5f0e8), serif display (Playfair Display), muted gold accent
-- Plain Tailwind — no baseline-ui, no gradients
-- `text-balance` for headings, `text-pretty` for body, `tabular-nums` for numeric data
-- `min-h-dvh` not `min-h-screen`
+* Use Tailwind CSS v4 with `@tailwindcss/vite`. Do not use baseline-ui or gradients.
+* Use a paper background in `#f5f0e8`, Playfair Display for headings, and a muted gold accent for the map design.
+* Use `text-balance` for headings, `text-pretty` for body text, and `tabular-nums` for numeric data.
+* Use `min-h-dvh` instead of `min-h-screen`.
+* Apply `/unslop` to Geodle copy, including metadata. Do not use em dashes, en dashes, or hyphens as sentence separators.
 
-## Data Files
+## Data files
 
-- `src/data/silhouettes/*.svg` — high-res country SVGs from Borderly (239 files), `currentColor` fill
-- `src/data/countries-meta.json` — server-only, has centroid/difficulty
-- `src/data/countries-list.json` — client-safe, for autocomplete
+* `src/data/silhouettes/*.svg` contains the 239 Borderly country outlines. They use `currentColor` for the fill.
+* `src/data/countries-meta.json` contains country centers and difficulty levels. Keep it on the server.
+* `src/data/countries-list.json` supplies the country names for autocomplete in the browser.
 
-## Dev
+## Development
 
-- NEVER run the dev server from Claude — let the user run it manually
-- Dev server runs on port 5543
-- Package manager: bun (never pnpm/npm/yarn)
-- Always use `mise run` for tasks — never call bun/vitest directly
-- `mise run check` — typecheck after changes
-- `mise run test` — run tests
-
-## Testing
-
-- Vitest with jsdom, tests in `tests/`
-- Server fn logic tested via direct function simulation (not through createServerFn runtime)
+* Never start the dev server from Claude. The user starts it on port 5543.
+* Use Bun as the package manager. Do not use pnpm, npm, or Yarn.
+* Run tasks through `mise run`. Do not call Bun or Vitest directly.
+* Run `mise run check` after changes to check TypeScript types.
+* Run `mise run test` for the Vitest suite. Tests in `tests/` use jsdom and exercise server function logic without the `createServerFn` runtime.

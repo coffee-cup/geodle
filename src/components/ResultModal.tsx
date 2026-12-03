@@ -31,7 +31,7 @@ export function ResultModal({
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="text-2xl font-bold text-ink text-center text-balance">
-          {won ? "Well done!" : "Not this time"}
+          {won ? `Solved in ${guesses.length} ${guesses.length === 1 ? "guess" : "guesses"}` : "Out of guesses"}
         </h2>
 
         {!won && answerName && (

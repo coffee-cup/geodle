@@ -76,7 +76,7 @@ export function GuessInput({ onSubmit, disabled, disabledPlaceholder, onEnterIdl
         onBlur={() => setTimeout(() => setIsOpen(false), 200)}
         onFocus={() => query.trim() && results.length > 0 && setIsOpen(true)}
         disabled={disabled}
-        placeholder={disabled ? (disabledPlaceholder ?? "Game over") : "Type a country name..."}
+        placeholder={disabled ? (disabledPlaceholder ?? "Game over") : "Type a country name"}
         className="sketch-border w-full px-4 py-3 bg-surface/80 border border-border
           text-ink placeholder:text-ink-muted/50
           focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20
