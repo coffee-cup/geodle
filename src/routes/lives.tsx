@@ -9,7 +9,10 @@ import { useLivesState } from "@/hooks/useLivesState";
 import { startLivesSession } from "@/server/lives";
 import type { Difficulty, LivesSessionData } from "@/types";
 
+import { pageHead } from "@/lib/page-head";
+
 export const Route = createFileRoute("/lives")({
+  head: () => pageHead("/lives", "Lives Mode – Geodle", "Choose a difficulty and start with 3, 5, or 10 lives. Guess each country from its silhouette in three tries or lose a life."),
   component: LivesPage,
 });
 
@@ -52,9 +55,9 @@ function LivesPage() {
       <Header />
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-8">
         <div className="sketch-border bg-paper border border-border p-8 max-w-sm w-full space-y-6 text-center -rotate-[0.3deg]">
-          <h2 className="text-2xl font-serif font-bold text-ink text-balance">
+          <h1 className="text-2xl font-serif font-bold text-ink text-balance">
             Lives Mode
-          </h2>
+          </h1>
 
           <fieldset className="space-y-2">
             <legend className="text-sm font-semibold text-ink-muted uppercase tracking-wide">

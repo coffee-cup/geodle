@@ -9,7 +9,10 @@ import { ResultModal } from "@/components/ResultModal";
 import { Countdown } from "@/components/Countdown";
 import { useGameState } from "@/hooks/useGameState";
 
+import { pageHead } from "@/lib/page-head";
+
 export const Route = createFileRoute("/")({
+  head: () => pageHead("/", "Geodle – Daily Country Silhouette Game", "Guess the country from its outline in six tries. Each wrong guess gives you a distance and a direction to help you solve the daily geography puzzle."),
   loader: () => getDailySilhouette(),
   component: GamePage,
 });
@@ -33,6 +36,7 @@ function GamePage() {
     <div className="min-h-dvh flex flex-col">
       <Header />
       <main className="flex-1 flex flex-col items-center gap-6 px-4 py-8 max-w-lg mx-auto w-full">
+        <h1 className="sr-only">Geodle daily country silhouette game</h1>
         <Silhouette svg={silhouette.svg} />
         <div
           data-game-area=""
