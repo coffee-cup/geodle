@@ -9,7 +9,14 @@ import { ResultModal } from "@/components/ResultModal";
 import { Countdown } from "@/components/Countdown";
 import { useGameState } from "@/hooks/useGameState";
 
+import { pageHead } from "@/lib/page-head";
+
 export const Route = createFileRoute("/")({
+  head: () => pageHead(
+    "/",
+    "Geodle, the daily country silhouette game",
+    "Guess the country from its outline in six tries. After each wrong guess, the distance and arrow tell you how far to look and in which direction.",
+  ),
   loader: () => getDailySilhouette(),
   component: GamePage,
 });
@@ -33,6 +40,7 @@ function GamePage() {
     <div className="min-h-dvh flex flex-col">
       <Header />
       <main className="flex-1 flex flex-col items-center gap-6 px-4 py-8 max-w-lg mx-auto w-full">
+        <h1 className="sr-only">Geodle daily country silhouette game</h1>
         <Silhouette svg={silhouette.svg} />
         <div
           data-game-area=""
@@ -44,7 +52,7 @@ function GamePage() {
           <GuessInput
             onSubmit={handleGuess}
             disabled={gameOver}
-            disabledPlaceholder={game.status === "won" ? "Correct!" : "Game over"}
+            disabledPlaceholder={game.status === "won" ? "Correct" : "Game over"}
           />
           <GuessList guesses={game.guesses} maxGuesses={6} />
           {gameOver && !modalOpen && (

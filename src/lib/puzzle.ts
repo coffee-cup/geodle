@@ -1,7 +1,7 @@
 import seedrandom from "seedrandom";
 import type { CountryMeta, Difficulty } from "@/types";
 
-/** Hour (UTC) when the daily puzzle resets — 15:00 UTC = 10am EST */
+/** The daily puzzle resets at this hour in UTC. */
 export const RESET_HOUR_UTC = 15;
 
 const EPOCH = new Date(`2026-02-13T${String(RESET_HOUR_UTC).padStart(2, "0")}:00:00Z`).getTime();

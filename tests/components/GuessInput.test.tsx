@@ -5,7 +5,7 @@ import { GuessInput } from "@/components/GuessInput";
 describe("GuessInput", () => {
   it("shows placeholder when enabled", () => {
     render(<GuessInput onSubmit={vi.fn()} disabled={false} />);
-    expect(screen.getByPlaceholderText("Type a country name...")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Type a country name")).toBeInTheDocument();
   });
 
   it("shows disabled placeholder when game over", () => {
