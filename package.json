@@ -6,12 +6,15 @@
     "dev": "vite dev --port 5543",
     "build": "vite build",
     "preview": "vite preview",
-    "start": "node .output/server/index.mjs",
+    "start": "node --experimental-loader=@opentelemetry/instrumentation/hook.mjs --import @opentelemetry/auto-instrumentations-node/register .output/server/index.mjs",
     "test": "vitest run",
     "data:prepare": "bun run data/scripts/prepare-countries.ts",
     "data:silhouettes": "bun run data/scripts/download-silhouettes.ts"
   },
   "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.84.1",
+    "@opentelemetry/instrumentation": "^0.302.0",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-router": "^1.132.0",
     "@tanstack/react-start": "^1.132.0",
