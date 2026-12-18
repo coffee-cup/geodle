@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { searchCountries } from "@/lib/countries";
 import type { CountryListItem } from "@/types";
 
@@ -27,6 +27,36 @@ export function GuessInput({ onSubmit, disabled, disabledPlaceholder, onEnterIdl
       setIsOpen(false);
     }
   }, []);
+
+  const queryRef = useRef(query);
+  queryRef.current = query;
+
+  // Typing anywhere on the page goes into the guess input
+  useEffect(() => {
+    if (disabled) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key.length !== 1 || e.key.trim() === "") return;
+
+      const active = document.activeElement;
+      if (
+        active instanceof HTMLInputElement ||
+        active instanceof HTMLTextAreaElement ||
+        active instanceof HTMLSelectElement ||
+        (active instanceof HTMLElement && active.isContentEditable)
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+      inputRef.current?.focus();
+      handleChange(queryRef.current + e.key);
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [disabled, handleChange]);
 
   const selectCountry = useCallback(
     (country: CountryListItem) => {
